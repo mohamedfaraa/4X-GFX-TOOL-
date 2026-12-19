@@ -3,10 +3,17 @@
         <package android:name="com.dts.freefireth" />
         <package android:name="com.dts.freefiremax" />
     </queries>
-    <application android:theme="@android:style/Theme.Material.NoActionBar"
-        android:label="4X GFX TOOL" android:usesCleartextTraffic="false"
-        android:hardwareAccelerated="true">
-        <activity android:name=".MainActivity" android:exported="true">
+    <application
+        android:theme="@android:style/Theme.Material.NoActionBar"
+        android:label="4X GFX TOOL"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="false"
+        android:hardwareAccelerated="true"
+        android:supportsRtl="true">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
