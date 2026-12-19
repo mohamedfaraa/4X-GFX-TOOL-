@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030813">
+<title>4X GFX TOOL</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#030813;color:white;font-family:Arial,sans-serif}
+button{cursor:pointer}
+#splash{position:fixed;inset:0;z-index:99;background:radial-gradient(circle,#0b3970,#020611 75%);display:flex;align-items:center;justify-content:center;flex-direction:column;animation:hide 1s ease 2.8s forwards}
+.splashLogo{font-size:38px;font-weight:1000;color:#35baff;text-shadow:0 0 15px #008cff,0 0 35px #007bff;animation:pulse .8s infinite alternate}
+.splashLine{height:3px;width:180px;background:#17304c;margin-top:25px;overflow:hidden}
+.splashLine:after{content:"";display:block;width:40%;height:100%;background:#35baff;animation:load 1.5s infinite}
+@keyframes load{to{transform:translateX(450%)}}
+@keyframes pulse{to{transform:scale(1.08)}}
+@keyframes hide{to{opacity:0;visibility:hidden}}
+header{text-align:center;padding:25px 10px;background:linear-gradient(130deg,#06152d,#073b72);border-bottom:1px solid #078cff}
+.logo{font-size:30px;font-weight:1000;color:#39baff;text-shadow:0 0 18px #008cff}
+.sub{font-size:10px;letter-spacing:4px;color:#8ccfff;margin-top:8px}
+.status{font-size:11px;color:#35d9ff;margin-top:12px}
+nav{display:flex;overflow-x:auto;background:#071426;position:sticky;top:0;z-index:10;border-bottom:1px solid #153b60}
+nav button{flex:1;min-width:72px;padding:15px 5px;background:none;border:0;color:#7997b7;font-size:10px;font-weight:bold}
+nav button.active{color:#36baff;border-bottom:2px solid #20aaff}
+main{max-width:650px;margin:auto;padding:15px}
+.page{display:none;animation:appear .3s}
+.page.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.card{background:linear-gradient(145deg,#0c1b31,#071322);border:1px solid #174775;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 0 18px #007bff13}
+h2{font-size:18px;color:#42baff;margin-top:0}
+h3{font-size:14px}
+p{font-size:13px;line-height:1.6;color:#a5bad3}
+.btn{width:100%;padding:14px;margin-top:10px;border:1px solid #269fff;border-radius:9px;background:linear-gradient(90deg,#0754ad,#009fff);color:white;font-weight:bold;letter-spacing:1px}
+.btn:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{padding:17px;text-align:center;border-radius:12px;background:#071a30;border:1px solid #164879}
+.big{font-size:29px;color:#35baff;font-weight:bold}
+.small{font-size:10px;color:#8caac7;margin-top:6px}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #1a3049;font-size:13px}
+input[type=checkbox]{width:21px;height:21px;accent-color:#159cff}
+input[type=range]{width:100%;accent-color:#19aaff}
+label{display:block;font-size:13px;margin-top:17px}
+.value{color:#39baff;font-weight:bold}
+select{width:100%;padding:13px;background:#071a30;color:white;border:1px solid #2879bd;border-radius:8px;margin-top:10px}
+.note{font-size:11px;color:#7894b0}
+footer{text-align:center;padding:25px;color:#52708d;font-size:11px}
+</style>
+</head>
+<body>
+<div id="splash">
+ <div class="splashLogo">⚡ 4X BOOSTED</div>
+ <p>4X GFX TOOL</p>
+ <div class="splashLine"></div>
+ <p>INITIALIZING SYSTEM...</p>
+</div>
+<header>
+ <div class="logo">⚡ 4X GFX TOOL</div>
+ <div class="sub">ULTIMATE GAMING EXPERIENCE</div>
+ <div class="status">● SYSTEM INTERFACE READY</div>
+</header>
+<nav>
+ <button class="active" onclick="openTab('home',this)">HOME</button>
+ <button onclick="openTab('boost',this)">BOOST</button>
+ <button onclick="openTab('fps',this)">FPS</button>
+ <button onclick="openTab('aim',this)">AIM</button>
+ <button onclick="openTab('dpi',this)">DPI</button>
+ <button onclick="openTab('guide',this)">GUIDE</button>
+ <button onclick="openTab('support',this)">SUPPORT</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="card">
+  <h2>⚡ COMMAND CENTER</h2>
+  <p>Welcome to the 4X gaming dashboard.</p>
+  <div class="grid">
+   <div class="stat"><div class="big">4X</div><div class="small">GAMING MODE</div></div>
+   <div class="stat"><div class="big">ON</div><div class="small">INTERFACE STATUS</div></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>🎮 GAME LAUNCHER</h2>
+  <button class="btn" onclick="launchGame('Free Fire')">OPEN FREE FIRE</button>
+  <button class="btn" onclick="launchGame('Free Fire MAX')">OPEN FREE FIRE MAX</button>
+  <p class="note">Game launch requires a compatible Android device.</p>
+ </div>
+ <div class="card">
+  <h2>📱 DEVICE COMPATIBILITY</h2>
+  <p id="deviceInfo">Checking device...</p>
+  <button class="btn" onclick="deviceCheck()">SCAN DEVICE</button>
+ </div>
+</section>
+<section id="boost" class="page">
+ <div class="card">
+  <h2>🚀 PERFORMANCE CONTROL</h2>
+  <p>Select your preferred options.</p>
+  <div id="boostList"></div>
+  <button class="btn" onclick="applyBoost()">APPLY SELECTED</button>
+  <button class="btn" onclick="resetBoost()">RESTORE DEFAULTS</button>
+  <p id="boostMessage"></p>
+  <p class="note">Demo switches only. They do not change Android system settings.</p>
+ </div>
+</section>
+<section id="fps" class="page">
+ <div class="card">
+  <h2>📊 FPS MONITOR</h2>
+  <div class="stat">
+   <div class="big" id="fpsNumber">--</div>
+   <div class="small">BROWSER ANIMATION FPS</div>
+  </div>
+  <p id="fpsStatus">Monitor is stopped.</p>
+  <button class="btn" onclick="startFPS()">START MONITOR</button>
+  <button class="btn" onclick="stopFPS()">STOP MONITOR</button>
+  <p class="note">This measures browser animation performance, not actual Free Fire in-game FPS.</p>
+ </div>
+</section>
+<section id="aim" class="page">
+ <div class="card">
+  <h2>🎯 AIM & SENSITIVITY</h2>
+  <p>Choose values and apply them manually inside game settings.</p>
+  <label>General: <span class="value" id="v1">95</span></label>
+  <input type="range" min="0" max="200" value="95" oninput="setValue('v1',this.value)">
+  <label>Red Dot: <span class="value" id="v2">90</span></label>
+  <input type="range" min="0" max="200" value="90" oninput="setValue('v2',this.value)">
+  <label>2X Scope: <span class="value" id="v3">85</span></label>
+  <input type="range" min="0" max="200" value="85" oninput="setValue('v3',this.value)">
+  <label>4X Scope: <span class="value" id="v4">80</span></label>
+  <input type="range" min="0" max="200" value="80" oninput="setValue('v4',this.value)">
+  <label>Sniper Scope: <span class="value" id="v5">50</span></label>
+  <input type="range" min="0" max="200" value="50" oninput="setValue('v5',this.value)">
+  <button class="btn" onclick="saveAim()">SAVE SENSITIVITY</button>
+  <p id="aimMessage"></p>
+ </div>
+</section>
+<section id="dpi" class="page">
+ <div class="card">
+  <h2>📐 DPI CONTROL</h2>
+  <p>Choose your preferred DPI target.</p>
+  <div class="stat"><div class="big"><span id="dpiValue">400</span></div><div class="small">SELECTED DPI</div></div>
+  <input id="dpiSlider" type="range" min="1" max="1440" value="400" oninput="document.getElementById('dpiValue').textContent=this.value">
+  <button class="btn" onclick="saveDpi()">SAVE DPI VALUE</button>
+  <p id="dpiMessage"></p>
+  <p class="note">This is a saved preview value only. Actual Android DPI changes require supported system permissions or ADB/root.</p>
+ </div>
+</section>
+<section id="guide" class="page">
+ <div class="card">
+  <h2>📖 GUIDE CENTER</h2>
+  <h3>1. Lag Reduction</h3><p>Close unused apps and keep enough free storage.</p>
+  <h3>2. Smooth Graphics</h3><p>Use graphics settings supported by your device.</p>
+  <h3>3. FPS Optimization</h3><p>Use the official FPS options available in your game.</p>
+  <h3>4. Sensitivity</h3><p>Adjust gradually and test in training mode.</p>
+  <h3>5. Touch Response</h3><p>Keep the screen clean and avoid unnecessary background activity.</p>
+  <h3>6. Root & No Root</h3><p>No Root mode offers guides and saved settings. Root-only system operations are not implemented in this web version.</p>
+ </div>
+</section>
+<section id="support" class="page">
+ <div class="card">
+  <h2>💬 CUSTOMER SUPPORT</h2>
+  <p>Need help with 4X GFX TOOL?</p>
+  <h3>WhatsApp: 0758088399</h3>
+  <button class="btn" onclick="window.open('https://wa.me/94758088399','_blank')">CONTACT WHATSAPP</button>
+ </div>
+ <div class="card"><h2>👑 MADE BY 4X BOOSTED</h2><p>Thank you for using 4X GFX TOOL.</p></div>
+</section>
+</main>
+<footer>4X GFX TOOL © 2026<br>MADE BY 4X BOOSTED</footer>
+<script>
+function openTab(id,button){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ document.getElementById(id).classList.add('active'); button.classList.add('active');
+}
+const features=['Lag Reduction','Smooth Graphics','FPS Optimization','Touch Response','Background App Cleanup','Smooth Performance'];
+const boostList=document.getElementById('boostList');
+features.forEach((name,i)=>{
+ const row=document.createElement('div'); row.className='toggle';
+ const label=document.createElement('span'); label.textContent=name;
+ const check=document.createElement('input'); check.type='checkbox'; check.id='feature'+i;
+ row.appendChild(label); row.appendChild(check); boostList.appendChild(row);
+});
+function applyBoost(){
+ let count=features.filter((_,i)=>document.getElementById('feature'+i).checked).length;
+ document.getElementById('boostMessage').textContent=count+' options selected. Only supported actions are performed; system settings are not silently changed.';
+}
+function resetBoost(){
+ features.forEach((_,i)=>document.getElementById('feature'+i).checked=false);
+ document.getElementById('boostMessage').textContent='Default selections restored.';
+}
+function setValue(id,value){document.getElementById(id).textContent=value;}
+function saveAim(){
+ const values=[...document.querySelectorAll('#aim input[type=range]')].map(x=>x.value);
+ try{localStorage.setItem('4x_sensitivity',JSON.stringify(values));}catch(e){}
+ document.getElementById('aimMessage').textContent='Sensitivity values saved on this device.';
+}
+function saveDpi(){
+ const value=document.getElementById('dpiSlider').value;
+ try{localStorage.setItem('4x_dpi_preview',value);}catch(e){}
+ document.getElementById('dpiMessage').textContent='DPI preview saved: '+value+'. System DPI unchanged.';
+}
+function launchGame(game){
+ if(window.AndroidBridge && typeof AndroidBridge.launchGame==='function'){
+  const ok=AndroidBridge.launchGame(game);
+  if(!ok) alert(game+' is not installed or could not be opened.');
+ } else {
+  alert(game+' launch is available in the Android app build. Browser preview cannot launch Android games.');
+ }
+}
+function deviceCheck(){
+ const el=document.getElementById('deviceInfo');
+ if(window.AndroidBridge && typeof AndroidBridge.deviceInfo==='function'){
+  try{
+   const d=JSON.parse(AndroidBridge.deviceInfo());
+   el.textContent='Device: '+d.manufacturer+' '+d.model+' | Android '+d.android+' (API '+d.sdk+') | RAM: '+d.ramAvailableGB+' GB free / '+d.ramTotalGB+' GB | Storage: '+d.storageFreeGB+' GB free / '+d.storageTotalGB+' GB';
+   return;
+  }catch(e){}
+ }
+ el.textContent='Browser preview: '+navigator.userAgent+' | Native Android device scan is available in the installed Android app.';
+}
+let fpsRunning=false,fpsFrame=0,fpsLast=0,fpsCount=0;
+function fpsLoop(time){
+ if(!fpsRunning)return; fpsCount++;
+ if(time-fpsLast>=1000){
+  document.getElementById('fpsNumber').textContent=fpsCount;
+  document.getElementById('fpsStatus').textContent='Browser animation monitor running.';
+  fpsCount=0; fpsLast=time;
+ }
+ fpsFrame=requestAnimationFrame(fpsLoop);
+}
+function startFPS(){
+ if(fpsRunning)return; fpsRunning=true; fpsLast=0; fpsCount=0;
+ document.getElementById('fpsStatus').textContent='Starting browser monitor...';
+ fpsFrame=requestAnimationFrame(fpsLoop);
+}
+function stopFPS(){
+ fpsRunning=false; cancelAnimationFrame(fpsFrame);
+ document.getElementById('fpsNumber').textContent='--';
+ document.getElementById('fpsStatus').textContent='Monitor stopped.';
+}
+deviceCheck();
+</script>
+</body>
+</html>
