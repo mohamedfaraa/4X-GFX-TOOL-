@@ -1,4 +1,4 @@
-name: Build 4X GFX TOOL APK
+name: Build 4X GFX TOOL V2 APK
 
 on:
   workflow_dispatch:
@@ -6,19 +6,15 @@ on:
     branches:
       - main
 
-permissions:
-  contents: read
-
 jobs:
   build:
-    name: Build Android APK
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Source
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup JDK 17
+      - name: Setup JDK
         uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -27,13 +23,11 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
-        run: gradle --no-daemon assembleDebug
+      - name: Build APK
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: 4X-GFX-TOOL-V2.0-APK
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
+          name: 4X-GFX-TOOL-V2-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
