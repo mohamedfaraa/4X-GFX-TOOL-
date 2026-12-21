@@ -1,3 +1,4 @@
+
 pluginManagement {
     repositories {
         google()
@@ -8,12 +9,11 @@ pluginManagement {
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
-
     repositories {
         google()
         mavenCentral()
     }
 }
 
-rootProject.name = '4X-GFX-TOOL'
-include ':app'
+rootProject.name = "4X-GFX-TOOL-V2"
+include(":app")
